@@ -1,0 +1,30 @@
+{
+  "publication": "Quo vadis, effectus coniunctus?",
+  "version": "1.5-publication-approved",
+  "entry_file": "index.html",
+  "generated_at": "2026-11-21T14:41:39.946675+02:00",
+  "status": "published-review",
+  "author": "Ed Lahoe",
+  "affiliation": "",
+  "publication_year": "2026",
+  "date_modified": "2026-11-21",
+  "rights": "© 2026 Ed Lahoe. Kaikki oikeudet pidätetään.",
+  "publication_model": "Web-first analytical publication; expandable long-form collection",
+  "files": [
+    "index.html",
+    "assets/css/main.css",
+    "assets/css/print.css",
+    "assets/figures/fig-01-ase.png",
+    "assets/figures/fig-02-riippuvuuden-kaantyminen.png",
+    "assets/figures/fig-03-sensorista-vaikutukseen.png",
+    "assets/figures/fig-04-pace-resilienssi.png",
+    "assets/figures/fig-06-mahdollistajien-rajoitettu-saatavuus.png",
+    "sources/README.md",
+    "sources/source-register.html",
+    "manifest.json",
+    "checksums.sha256",
+    ".nojekyll",
+    "README.md"
+  ],
+  "release": "1.5-publication-approved-november-2026"
+}
