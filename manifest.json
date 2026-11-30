@@ -1,13 +1,13 @@
 {
   "publication": "Quo vadis, effectus coniunctus?",
-  "version": "1.5-publication-approved",
+  "version": "1.6-publication-approved",
   "entry_file": "index.html",
-  "generated_at": "2026-11-21T14:41:39.946675+02:00",
+  "generated_at": "2026-12-01T01:36:03.379630+02:00",
   "status": "published-review",
   "author": "Ed Lahoe",
   "affiliation": "",
   "publication_year": "2026",
-  "date_modified": "2026-11-21",
+  "date_modified": "2026-12-01",
   "rights": "© 2026 Ed Lahoe. Kaikki oikeudet pidätetään.",
   "publication_model": "Web-first analytical publication; expandable long-form collection",
   "files": [
@@ -25,7 +25,11 @@
     "checksums.sha256",
     ".nojekyll",
     "README.md",
-    "assets/favicon.svg"
+    "assets/favicon.svg",
+    "assets/figures/fig-07-kantama-vai-tarkoitus.png"
   ],
-  "release": "1.5-publication-approved-november-2026"
+  "release": "1.6-publication-approved-december-2026",
+  "figure_sha256": {
+    "assets/figures/fig-07-kantama-vai-tarkoitus.png": "6725eafd27cd6fa08a50fd01ad3682746dd6581bb9175866f85f01bd870d5cbf"
+  }
 }

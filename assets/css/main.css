@@ -214,8 +214,38 @@ tbody th { color: var(--navy); background: #eef0ed; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
-/* .article h4 nollasi sivumarginaalit avattavan analyysin sisällä */
+/* .article h4 nollasi sivumarginaalit avattavan analyysin sisällä. 1rem = 16 px; enintään 560 px:n näytöillä .65rem = 10,4 px tarkoituksella. */
 .deep-analysis-disclosure > h4 { margin-left: 1rem; margin-right: 1rem; }
 @media (max-width: 560px) {
   .deep-analysis-disclosure > h4 { margin-left: .65rem; margin-right: .65rem; }
+}
+
+/* Taulukot: tietokone ja tabletti */
+@media screen and (min-width: 641px) {
+  .us-minus-table, .abbreviation-table { min-width: 0; table-layout: fixed; }
+  .us-minus-table th:first-child { width: 18%; }
+  .abbreviation-table th:first-child { width: 14%; }
+  .us-minus-table td, .abbreviation-table td { min-width: 0; }
+}
+/* Taulukot: puhelin, rivi kortiksi */
+@media screen and (max-width: 640px) {
+  .us-minus-table, .abbreviation-table { min-width: 0; }
+  .us-minus-table thead, .abbreviation-table thead {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap; }
+  .us-minus-table tbody, .us-minus-table tr, .us-minus-table th, .us-minus-table td,
+  .abbreviation-table tbody, .abbreviation-table tr,
+  .abbreviation-table th, .abbreviation-table td {
+    display: block; width: auto; min-width: 0; }
+  .us-minus-table tr, .abbreviation-table tr {
+    padding: 0.75rem 0; border-top: 1px solid var(--line); }
+  .us-minus-table td::before, .abbreviation-table td::before {
+    content: attr(data-label); display: block; margin-bottom: 0.2rem;
+    color: var(--muted); font-size: 0.7rem; font-weight: 800;
+    letter-spacing: 0.08em; text-transform: uppercase; }
+}
+
+/* FIG-07:n kuvatekstin viitteet ovat tekstilinkkejä myös tulosteessa. */
+@media print {
+  .publication-figure figcaption .citation { display: inline; }
 }
