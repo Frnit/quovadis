@@ -24,7 +24,8 @@
     "manifest.json",
     "checksums.sha256",
     ".nojekyll",
-    "README.md"
+    "README.md",
+    "assets/favicon.svg"
   ],
   "release": "1.5-publication-approved-november-2026"
 }
