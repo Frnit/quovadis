@@ -305,3 +305,14 @@ tbody th { color: var(--navy); background: #eef0ed; }
     .qv-index .level-2 { break-after: avoid; }
   }
 }
+
+/* 1.9: analyyttiset merkinnät näkyviin pääartikkelissa (osat 1–5). Synteeseissä ja tarkennuksissa merkinnät ovat tekstissä. */
+:is(#opening, #contested-airspace, #dependency-reversal, #northern-europe, #integration-stress-test, #conclusion) :is(p, li, div):is(.evidence-observation, .author-assessment, .analytical-inference, .working-hypothesis, .article-conclusion):not(.callout):not(.us-minus-space *)::before {
+  display: inline-grid; place-items: center; width: 1.35rem; height: 1.35rem; margin: 0 .45rem .15rem 0; vertical-align: .1em;
+  border: 1px solid var(--line-dark); color: var(--navy); background: white; font-size: .68rem; font-weight: 800; font-style: normal; line-height: 1; }
+:is(#opening, #contested-airspace, #dependency-reversal, #northern-europe, #integration-stress-test, #conclusion) :is(p, li, div).evidence-observation:not(.callout):not(.us-minus-space *)::before { content: "H"; content: "H" / "Havainto: "; }
+:is(#opening, #contested-airspace, #dependency-reversal, #northern-europe, #integration-stress-test, #conclusion) :is(p, li, div).author-assessment:not(.callout):not(.us-minus-space *)::before { content: "A"; content: "A" / "Kirjoittajan arvio: "; }
+:is(#opening, #contested-airspace, #dependency-reversal, #northern-europe, #integration-stress-test, #conclusion) :is(p, li, div).analytical-inference:not(.callout):not(.us-minus-space *)::before { content: "P"; content: "P" / "Päätelmä: "; }
+:is(#opening, #contested-airspace, #dependency-reversal, #northern-europe, #integration-stress-test, #conclusion) :is(p, li, div).working-hypothesis:not(.callout):not(.us-minus-space *)::before { content: "Y"; content: "Y" / "Hypoteesi: "; }
+:is(#opening, #contested-airspace, #dependency-reversal, #northern-europe, #integration-stress-test, #conclusion) :is(p, li, div).article-conclusion:not(.callout):not(.us-minus-space *)::before { content: "J"; content: "J" / "Johtopäätös: "; }
+:is(#opening, #contested-airspace, #dependency-reversal, #northern-europe, #integration-stress-test, #conclusion) div:is(.evidence-observation, .author-assessment, .article-conclusion):not(.callout):not(.us-minus-space *)::before { margin-bottom: .5rem; }
