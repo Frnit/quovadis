@@ -321,33 +321,28 @@ tbody th { color: var(--navy); background: #eef0ed; }
   }
 }
 
-/* Lukuapu tuottaa merkit myös tulosteeseen. Tekstinsisäinen merkki
-   kuuluu yksittäiseen väitteeseen, vaikka kappaleessa olisi muitakin. */
+/* Lukuapu tuottaa merkit myös tulosteeseen. Merkki on aina väitteen alussa,
+   vaikka kappaleessa olisi useita väitteitä. */
 .e-mark {
   display: inline-grid; place-items: center; vertical-align: .1em;
   min-width: 1.5rem; min-height: 1.5rem; margin: 0 .45rem .1rem 0; padding: 0;
   border: 1px solid var(--line-dark); color: var(--navy); background: white;
   font: 800 .78rem/1 system-ui, sans-serif;
 }
-.e-inline {
-  display: inline; min-height: 0; min-width: 0; margin: 0; vertical-align: baseline;
-  color: inherit; background: none; border: 0; font: inherit;
-}
+/* Merkki pysyy samalla rivillä väitteen ensimmäisen sanan kanssa. */
+.e-claim { white-space: nowrap; }
+.e-claim .e-mark { margin-right: .18rem; }
 @media screen {
   .e-mark { cursor: help; scroll-margin-block: 6rem; }
-  .e-inline {
-    color: var(--navy); text-decoration: underline dotted; text-underline-offset: .2em;
-  }
   @media (pointer: coarse) {
-    .e-inline { min-width: 1.5rem; min-height: 1.5rem; }
-    .e-mark:not(.e-inline) { min-width: 1.85rem; min-height: 1.85rem; }
+    .e-mark { min-width: 1.85rem; min-height: 1.85rem; }
   }
   .e-mark:focus-visible { --show-mark: block; }
   @media (hover: hover) {
     .e-mark:hover { --show-mark: block; }
   }
   .e-mark:is(:hover, :focus-visible) {
-    background: var(--navy); color: white; text-decoration: none;
+    background: var(--navy); color: white;
   }
   .e-mark::after {
     content: attr(aria-label); display: var(--show-mark, none);
@@ -368,6 +363,6 @@ tbody th { color: var(--navy); background: #eef0ed; }
   }
   @supports not ((position-area: bottom) and (anchor-scope: --mark)) {
     /* Ilman ankkuripaikannusta selite keskitetään tekstipalstalle. */
-    .article :is(p, li, figcaption):has(.e-mark) { position: relative; }
+    .article :is(p, li, figcaption, td, caption):has(.e-mark) { position: relative; }
   }
 }
