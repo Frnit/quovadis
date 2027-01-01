@@ -276,6 +276,7 @@ tbody th { color: var(--navy); background: #eef0ed; }
   .qv-index li + li { border-top: 1px solid var(--line); }
   .qv-index a { display: block; padding: .65rem 0; color: var(--navy); text-decoration: none; }
   .qv-index a:hover { text-decoration: underline; }
+  .qv-index a > strong { display: block; }
   .qv-index small { display: block; color: var(--accent); font-weight: 700; }
   .qv-index .level-2 { font-weight: 700; }
   .qv-index .level-3 { padding-left: .65rem; }
