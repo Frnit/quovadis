@@ -1,4 +1,4 @@
-"""Tarkista tai päivitä QV:n staattiset lähde- ja termiselitteet. Python 3."""
+"""Tarkista tai päivitä QV:n lähteiden, termien ja väitetyyppien selitteet. Python 3."""
 import argparse
 import re
 import sys
@@ -90,12 +90,109 @@ class Terms(HTMLParser):
             self.edits.append((offset + match.start(), offset + match.end(), markup))
 
 
+# Luokka kuvaa kappaletta. Usean väitteen kappaleessa jokainen tekstin
+# kirjain selitetään erikseen, eikä kappaleen luokka korvaa yhtäkään niistä.
+MARKS = {
+    "H": ("evidence-observation", "Lähteestä johdettu havainto",
+          "Mitä lähde kertoo? Havainto voi olla myös yhden osapuolen ilmoitus, jonka muut lähteet eivät ole vahvistaneet."),
+    "A": ("author-assessment", "Kirjoittajan arvio",
+          "Miten kirjoittaja tulkitsee tietoja? Arvio kertoo, millaisen merkityksen hän antaa havainnolle."),
+    "P": ("analytical-inference", "Päätelmä",
+          "Mitä edellä esitetyistä tiedoista seuraa? Päätelmä yhdistää havainnot perustelun avulla."),
+    "Y": ("working-hypothesis", "Hypoteesi",
+          "Mikä voisi selittää havainnon? Uusi näyttö voi tukea ehdotettua selitystä tai kumota sen."),
+    "J": ("article-conclusion", "Johtopäätös",
+          "Mihin tarkastelu päätyy? Johtopäätös kokoaa vastauksen käsiteltävään kysymykseen."),
+}
+# Esimerkiksi (H), (Y, avoin), P: ja (H; tulkinta A). Ohita historiikin
+# kirjainluettelo (H, A, P, Y, J) ja tavallisten sanojen loppukirjaimet.
+MARK_TOKEN = re.compile(
+    r"\(([HAPYJ])(?=\)|, [a-zåäö])|^([HAPYJ])(?=:)|\(([HAPYJ]); [^()]*? ([HAPYJ])\)"
+)
+
+
+def mark_button(key, inline):
+    label = MARKS[key][1]
+    style = "e-mark e-inline" if inline else "e-mark"
+    return (f'<button class="{style}" type="button" popovertarget="apu-merkki-{key}" '
+            f'aria-label="{key} – {label}">{key}</button>')
+
+
+class Marks(HTMLParser):
+    """Tarkista luokat ja säilytä kirjoittajan merkintöjen paikat."""
+
+    def __init__(self, source):
+        super().__init__(convert_charrefs=False)
+        self.starts = [0] + [m.end() for m in re.finditer("\n", source)]
+        self.blocks = []
+        self.edits = []
+        self.skip = []
+
+    def source_offset(self):
+        line, column = self.getpos()
+        return self.starts[line - 1] + column
+
+    def handle_starttag(self, tag, attrs):
+        if tag in {"button", "a", "q", "code", "blockquote"}:
+            self.skip.append(tag)
+        classes = dict(attrs).get("class", "").split()
+        keys = [k for k, (name, _, _) in MARKS.items() if name in classes]
+        if len(keys) > 1 or (keys and tag == "div"):
+            raise ValueError(f"Anna luokka kullekin kappaleelle erikseen rivillä {self.getpos()[0]}.")
+        if tag in {"p", "li", "figcaption"}:
+            start = self.source_offset() + len(self.get_starttag_text())
+            self.blocks.append((tag, start, keys[0] if keys else None, set()))
+
+    def handle_data(self, data):
+        if self.skip or not self.blocks:
+            return
+        for match in MARK_TOKEN.finditer(data):
+            for group, key in enumerate(match.groups(), 1):
+                if key:
+                    self.blocks[-1][3].add(key)
+                    pos = self.source_offset() + match.start(group)
+                    self.edits.append((pos, pos + 1, mark_button(key, True)))
+
+    def handle_endtag(self, tag):
+        if self.skip and self.skip[-1] == tag:
+            self.skip.pop()
+        if tag not in {"p", "li", "figcaption"}:
+            return
+        if not self.blocks or self.blocks[-1][0] != tag:
+            raise ValueError(f"Tarkista elementin {tag} rakenne rivillä {self.getpos()[0]}.")
+        _, start, key, found = self.blocks.pop()
+        if found and key not in found:
+            raise ValueError(f"Tarkista kappaleen luokka ja merkinnät {sorted(found)} rivillä {self.getpos()[0]}.")
+        if key and not found:
+            self.edits.append((start, start, mark_button(key, False)))
+
+
+def mark_prose(page, boxes):
+    for key, (_, label, detail) in MARKS.items():
+        if (f"<b>{key}</b> {label}</span>" not in page or
+                f"<dt>{key}</dt><dd>{label}</dd>" not in page):
+            raise ValueError(f"Tarkista merkintä {key} lukuavaimessa ja seliteluettelossa.")
+        boxes.append(preview(f"merkki-{key}", f"{key} – {label}", f"<p>{detail}</p>"))
+    # Johdannossa esitellään kirjaimet, varsinainen luokittelu alkaa avauksesta.
+    start = page.index('<section id="opening"')
+    parser = Marks(page)
+    parser.feed("\n" * page[:start].count("\n") + page[start:])
+    parser.close()
+    if parser.blocks or parser.skip:
+        raise ValueError("Tarkista merkintöjä ympäröivät HTML-elementit.")
+    for i, j, markup in sorted(parser.edits, reverse=True):
+        page = page[:i] + markup + page[j:]
+    return page
+
+
 def render(page):
     if page.count(START) != 1 or page.count(END) != 1:
         raise ValueError("Tarkista lukuavun aloitus- ja lopetusmerkinnät.")
     before, tail = page.split(START)
     _, after = tail.split(END)
     # Pura vain työkalun omat painikkeet. Säilytä lähdeankkurit ja ulkoasu.
+    before = re.sub(r'<button class="e-mark" [^>]+>[HAPYJ]</button>', '', before)
+    before = re.sub(r'<button class="e-mark e-inline" [^>]+>([HAPYJ])</button>', r'\1', before)
     before = re.sub(r'<button class="cite-open" [^>]+></button>', '', before)
     before = re.sub(r'<button class="term" [^>]+>([A-Z0-9]+)</button>', r'\1', before)
     refs = {}
@@ -141,6 +238,7 @@ def render(page):
     before, count = CITATION.subn(cite, before)
     if count != before.count('class="citation"'):
         raise ValueError("Tarkista viitteiden merkintätapa.")
+    before = mark_prose(before, boxes)
     return before + START + "\n" + "\n".join(boxes) + "\n  " + END + after
 
 
