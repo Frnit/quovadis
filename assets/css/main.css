@@ -227,6 +227,20 @@ tbody th { color: var(--navy); background: #eef0ed; }
   .abbreviation-table th:first-child { width: 14%; }
   .us-minus-table td, .abbreviation-table td { min-width: 0; }
 }
+/* Sivupalkki kaventaa stressitestin taulukoita myös puhelinta leveämmillä näytöillä. */
+#us-minus .us-minus-table :is(th, td) { overflow-wrap: anywhere; hyphens: auto; }
+@media screen and (min-width: 641px) {
+  #us-minus .table-scroll { container: stressitesti / inline-size; }
+  @container stressitesti (max-width: 40rem) {
+    .us-minus-table thead {
+      position: absolute; width: 1px; height: 1px; overflow: hidden;
+      clip: rect(0 0 0 0); white-space: nowrap; }
+    .us-minus-table :is(tbody, tr, th:first-child, td) { display: block; width: auto; }
+    .us-minus-table td::before {
+      content: attr(data-label); display: block; margin-bottom: .2rem;
+      color: var(--muted); font-size: .75rem; font-weight: 800; }
+  }
+}
 /* Taulukot: puhelin, rivi kortiksi */
 @media screen and (max-width: 640px) {
   .us-minus-table, .abbreviation-table { min-width: 0; }
