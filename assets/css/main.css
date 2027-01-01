@@ -134,6 +134,9 @@ a:focus-visible, [tabindex="0"]:focus-visible { outline: 3px solid #c27b45; outl
 .qualification { padding-left: 1rem; border-left: 3px solid var(--accent); font-weight: 700; }
 .us-minus-table { min-width: 720px; }
 .bottleneck-list li { margin: .55rem 0; }
+@media (max-width: 25rem) {
+  .bottleneck-list { padding-inline-start: 1.4rem; }
+}
 .supplementary-section { padding-top: 2rem; border-top: 1px solid var(--line-dark); }
 
 .table-scroll { max-width: 100%; margin: 2rem 0; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-gutter: stable; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); background: var(--surface); }
@@ -321,26 +324,19 @@ tbody th { color: var(--navy); background: #eef0ed; }
   }
 }
 
-/* Lukuapu tuottaa merkit myös tulosteeseen. Tekstinsisäinen merkki
-   kuuluu yksittäiseen väitteeseen, vaikka kappaleessa olisi muitakin. */
+/* Uusi väitelaji omalle riville, jotta laatikko ei jää edellisen virkkeen perään. */
+span[data-mark] { display: block; margin-block-start: .35em; }
+/* Sama laatikko kappaleen ja uuden väitetyypin alussa myös tulosteessa. */
 .e-mark {
   display: inline-grid; place-items: center; vertical-align: .1em;
   min-width: 1.5rem; min-height: 1.5rem; margin: 0 .45rem .1rem 0; padding: 0;
   border: 1px solid var(--line-dark); color: var(--navy); background: white;
   font: 800 .78rem/1 system-ui, sans-serif;
 }
-.e-inline {
-  display: inline; min-height: 0; min-width: 0; margin: 0; vertical-align: baseline;
-  color: inherit; background: none; border: 0; font: inherit;
-}
 @media screen {
   .e-mark { cursor: help; scroll-margin-block: 6rem; }
-  .e-inline {
-    color: var(--navy); text-decoration: underline dotted; text-underline-offset: .2em;
-  }
   @media (pointer: coarse) {
-    .e-inline { min-width: 1.5rem; min-height: 1.5rem; }
-    .e-mark:not(.e-inline) { min-width: 1.85rem; min-height: 1.85rem; }
+    .e-mark { min-width: 1.85rem; min-height: 1.85rem; }
   }
   .e-mark:focus-visible { --show-mark: block; }
   @media (hover: hover) {

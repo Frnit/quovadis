@@ -104,67 +104,99 @@ MARKS = {
     "J": ("article-conclusion", "Johtopäätös",
           "Mihin tarkastelu päätyy? Johtopäätös kokoaa vastauksen käsiteltävään kysymykseen."),
 }
-# Esimerkiksi (H), (Y, avoin), P: ja (H; tulkinta A). Ohita historiikin
-# kirjainluettelo (H, A, P, Y, J) ja tavallisten sanojen loppukirjaimet.
-MARK_TOKEN = re.compile(
-    r"\(([HAPYJ])(?=\)|, [a-zåäö])|^([HAPYJ])(?=:)|\(([HAPYJ]); [^()]*? ([HAPYJ])\)"
-)
+# Vanhaa merkintää ei voi siirtää turvallisesti päättelemällä sen alaa.
+# Historiikin kirjainluettelo (H, A, P, Y, J) saa jäädä.
+OLD_MARK = re.compile(r"\([HAPYJ](?:\)|;|,\s*[a-zåäö])|\[[HAPYJ]\]|^\s*[HAPYJ]:")
+SENTENCE_END = re.compile(r'[.!?][”»"]?(?:\s*\[\d+\])*\s*$')
+BLOCKS = {"p", "li", "figcaption"}
+VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link",
+        "meta", "param", "source", "track", "wbr"}
 
 
-def mark_button(key, inline):
+def mark_button(key):
     label = MARKS[key][1]
-    style = "e-mark e-inline" if inline else "e-mark"
-    return (f'<button class="{style}" type="button" popovertarget="apu-merkki-{key}" '
+    return (f'<button class="e-mark" type="button" popovertarget="apu-merkki-{key}" '
             f'aria-label="{key} – {label}">{key}</button>')
 
 
 class Marks(HTMLParser):
-    """Tarkista luokat ja säilytä kirjoittajan merkintöjen paikat."""
+    """Luokka aloittaa väitteen. Sisarelementit span[data-mark] vaihtavat lajia."""
 
     def __init__(self, source):
-        super().__init__(convert_charrefs=False)
+        super().__init__()
         self.starts = [0] + [m.end() for m in re.finditer("\n", source)]
         self.blocks = []
         self.edits = []
-        self.skip = []
+        self.stack = []
 
-    def source_offset(self):
-        line, column = self.getpos()
-        return self.starts[line - 1] + column
+    def fail(self, reason):
+        raise ValueError(f"{reason} (rivi {self.getpos()[0]}).")
 
     def handle_starttag(self, tag, attrs):
-        if tag in {"button", "a", "q", "code", "blockquote"}:
-            self.skip.append(tag)
-        classes = dict(attrs).get("class", "").split()
+        info = dict(attrs)
+        classes = (info.get("class") or "").split()
         keys = [k for k, (name, _, _) in MARKS.items() if name in classes]
-        if len(keys) > 1 or (keys and tag == "div"):
-            raise ValueError(f"Anna luokka kullekin kappaleelle erikseen rivillä {self.getpos()[0]}.")
-        if tag in {"p", "li", "figcaption"}:
-            start = self.source_offset() + len(self.get_starttag_text())
-            self.blocks.append((tag, start, keys[0] if keys else None, set()))
+        # Nostojen laji ilmoitetaan sanallisesti koko noston otsakkeessa.
+        if tag == "aside" and "callout" in classes and len(keys) == 1:
+            keys = []
+        if len(keys) > 1 or (keys and tag not in BLOCKS):
+            self.fail("Anna yksi väiteluokka kullekin kappaleelle, luettelokohdalle tai kuvatekstille")
+        if "e-mark" in classes or "e-inline" in classes:
+            self.fail("Anna lukuavun muodostaa painikkeet")
+        protected = (tag in {"button", "a", "q", "code", "blockquote"} or
+                     (info.get("id") or "").startswith("lainaus-") or
+                     bool(self.stack and self.stack[-1][1]))
+        key = keys[0] if keys else None
+        change = "data-mark" in info
+        if change:
+            key = info["data-mark"]
+            if (tag != "span" or key not in MARKS or not self.blocks or
+                    self.stack[-1][0] not in BLOCKS or not self.blocks[-1]["key"]):
+                self.fail("Käytä span data-mark -merkintää suoraan luokitellussa tekstissä (H/A/P/Y/J)")
+            block = self.blocks[-1]
+            if key == block["key"]:
+                self.fail("Jätä saman väitelajin toisto pois")
+            if not SENTENCE_END.search(block["text"]):
+                self.fail("Vaihda väitelajia vasta uuden virkkeen alussa")
+            block.update(key=key, text="", closed=False)
+        if tag in BLOCKS:
+            self.blocks.append(dict(key=key, text="", closed=False))
+        if key:
+            if protected:
+                self.fail("Pidä merkintä lainauksen ja linkin ulkopuolella")
+            line, column = self.getpos()
+            start = self.starts[line - 1] + column + len(self.get_starttag_text())
+            self.edits.append((start, mark_button(key)))
+        if tag not in VOID:
+            self.stack.append((tag, protected, change))
 
     def handle_data(self, data):
-        if self.skip or not self.blocks:
+        if not self.blocks or not data.strip():
             return
-        for match in MARK_TOKEN.finditer(data):
-            for group, key in enumerate(match.groups(), 1):
-                if key:
-                    self.blocks[-1][3].add(key)
-                    pos = self.source_offset() + match.start(group)
-                    self.edits.append((pos, pos + 1, mark_button(key, True)))
+        block = self.blocks[-1]
+        if block["closed"]:
+            self.fail("Sisällytä koko väite viitteineen samaan data-mark-elementtiin")
+        if not self.stack[-1][1] and OLD_MARK.search(data):
+            self.fail("Korvaa vanha väitemerkintä luokalla tai virkkeen aloittavalla span data-mark -elementillä")
+        block["text"] += data
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        if tag not in VOID:
+            self.handle_endtag(tag)
 
     def handle_endtag(self, tag):
-        if self.skip and self.skip[-1] == tag:
-            self.skip.pop()
-        if tag not in {"p", "li", "figcaption"}:
-            return
-        if not self.blocks or self.blocks[-1][0] != tag:
-            raise ValueError(f"Tarkista elementin {tag} rakenne rivillä {self.getpos()[0]}.")
-        _, start, key, found = self.blocks.pop()
-        if found and key not in found:
-            raise ValueError(f"Tarkista kappaleen luokka ja merkinnät {sorted(found)} rivillä {self.getpos()[0]}.")
-        if key and not found:
-            self.edits.append((start, start, mark_button(key, False)))
+        if not self.stack or self.stack[-1][0] != tag:
+            self.fail(f"Tarkista elementin {tag} rakenne")
+        _, _, change = self.stack.pop()
+        if change:
+            if not self.blocks[-1]["text"].strip():
+                self.fail("Väitemerkinnän jälkeen puuttuu teksti")
+            self.blocks[-1]["closed"] = True
+        if tag in BLOCKS:
+            block = self.blocks.pop()
+            if block["key"] and not block["text"].strip():
+                self.fail("Väitemerkinnän jälkeen puuttuu teksti")
 
 
 def mark_prose(page, boxes):
@@ -173,15 +205,13 @@ def mark_prose(page, boxes):
                 f"<dt>{key}</dt><dd>{label}</dd>" not in page):
             raise ValueError(f"Tarkista merkintä {key} lukuavaimessa ja seliteluettelossa.")
         boxes.append(preview(f"merkki-{key}", f"{key} – {label}", f"<p>{detail}</p>"))
-    # Johdannossa esitellään kirjaimet, varsinainen luokittelu alkaa avauksesta.
-    start = page.index('<section id="opening"')
     parser = Marks(page)
-    parser.feed("\n" * page[:start].count("\n") + page[start:])
+    parser.feed(page)
     parser.close()
-    if parser.blocks or parser.skip:
+    if parser.blocks or any(tag not in {"html", "body"} for tag, _, _ in parser.stack):
         raise ValueError("Tarkista merkintöjä ympäröivät HTML-elementit.")
-    for i, j, markup in sorted(parser.edits, reverse=True):
-        page = page[:i] + markup + page[j:]
+    for i, markup in reversed(parser.edits):
+        page = page[:i] + markup + page[i:]
     return page
 
 
