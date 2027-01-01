@@ -2,7 +2,7 @@
   "publication": "Quo vadis, effectus coniunctus?",
   "version": "1.10.1-publication-approved",
   "entry_file": "index.html",
-  "generated_at": "2027-01-01T19:15:00+02:00",
+  "generated_at": "2027-01-01T20:11:29+02:00",
   "status": "published-review",
   "author": "Ed Lahoe",
   "affiliation": "",
@@ -13,6 +13,7 @@
   "files": [
     "index.html",
     "assets/css/main.css",
+    "assets/css/lukija.css",
     "assets/css/print.css",
     "assets/figures/fig-01-ase.png",
     "assets/figures/fig-02-riippuvuuden-kaantyminen.png",
