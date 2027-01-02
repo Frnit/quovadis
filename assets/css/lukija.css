@@ -423,3 +423,9 @@
     .chapter-lead { font-size: 1rem; }
   }
 }
+/* Linkki erilliseen tapausesimerkkiin */
+@media screen {
+  .lab-links .case-link { flex-basis: 100%; }
+  .lab-links .case-link strong { margin-right: .5rem; }
+  @media (max-width: 640px) { .lab-links .case-link { grid-column: 1/-1; flex-wrap: wrap; } }
+}
