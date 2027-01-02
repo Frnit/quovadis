@@ -2,6 +2,14 @@
 
 > **Täydellinen ja ajantasainen luettelo on [lähderekisterissä](https://frnit.github.io/quovadis/sources/source-register.html).** Tähän tiedostoon kirjataan vain lähteiden käyttörajat, tarkistushistoria ja avoimet kysymykset.
 
+## Hormuzin ohittavat öljykuljetukset · 2.1.2027
+
+[EIA, 30.12.2026](https://www.eia.gov/todayinenergy/detail.php?id=68684) raportoi Vortexan aineistosta, että raakaöljyn toimitukset Yanbun, Fujairahin ja Ceyhanin satamista kasvoivat vuoden 2025 keskimääräisestä 2,4 miljoonasta barrelista päivässä maalis–marraskuun 2026 keskiarvoon 5,5 miljoonaa barrelia päivässä. Kyseessä on yksi aineistoketju. Luvut ovat arvioita toteutuneista kuljetuksista. Vapaata kapasiteettia niistä ei voi laskea.
+
+**Tutkimuskysymys.** Kuinka suuri osa salmen liikenteen muutoksesta näkyy alueen raakaöljyn kokonaisviennissä? Vertaa salmen kautta ja sen ohi toimitettuja määriä samalla aikavälillä ja samalla tuoterajauksella. Ohitusreittien kasvu voi lieventää häiriötä. Se ei osoita salmen avautuneen tai koko vientivajeen korvautuneen. Alusten lukumäärästä ei voi päätellä energian saatavuutta.
+
+**2.1.2027, ensikirjaus.** Vertailu edeltää tammikuun iskuja. Tarkista seuraavasta yhtenäisestä aikasarjasta muutoksen suuruus ja kesto.
+
 ## 2.1.2027 · Hormuzin liikenne ennen uusia ilmaiskuja
 
 Yhdysvallat ja Israel käynnistivät uudet iskut Iraniin 2.1. vastaisena yönä Suomen aikaa. Meriyhteyksien jatkuvuutta arvioitaessa lähtötasoksi tarvitaan juuri iskuja edeltäneen jakson liikenne. Salmen liikenne oli häiriintynyt jo ennen iskuja.
