@@ -2,6 +2,14 @@
 
 > **Täydellinen ja ajantasainen luettelo on [lähderekisterissä](https://frnit.github.io/quovadis/sources/source-register.html).** Tähän tiedostoon kirjataan vain lähteiden käyttörajat, tarkistushistoria ja avoimet kysymykset.
 
+## Hormuzin liikenne ja öljylaitureihin kohdistuva uhka · 2.1.2027
+
+[UKMTO:n tiedote 003-27, 2.1.2027](https://www.ukmto.org/-/media/ukmto/products/20270102-ukmto_advisory_1-003_27.pdf?rev=71b4e0d574a64f0b9e7d06acbb3c5759#page=1) kertoo merkittävästä sotilaallisesta toiminnasta Hormuzinsalmessa. UKMTO varoittaa mahdollisista häiriöistä alusten automaattisessa tunnistusjärjestelmässä (AIS), navigoinnissa ja viestiyhteyksissä. Tiedote ei yksilöi toteutunutta häiriötä tai uutta alusvahinkoa. Tarkka julkaisuaika ei käy siitä ilmi.
+
+**Öljyn lastaus.** Iranin vallankumouskaarti ilmoitti kieltävänsä säiliöalusten kiinnittymisen Persianlahden ja Omaninlahden öljylaitureihin 2.1. klo 17 Teheranin aikaa (klo 15.30 Suomen aikaa) alkaen ja uhkasi iskeä kieltoa rikkoviin laitureihin. [IRNA 2.1.](https://t.me/irna_1313/491375) ja [Radio Farda 2.1. klo 7.42 Suomen aikaa](https://www.radiofarda.com/a/iran-live-blog-political-economy-social-cultural-news/33931814.html) välittivät samaa ilmoitusta. Uhkauksen kohteena on laituriin kiinnittyminen (پهلوگیری). Ilmoitus ei osoita satamien keskeyttäneen lastauksia eikä salmen sulkeutuneen.
+
+**Miten vaikutus erotetaan havaintokatkosta?** Jos AIS-havaintojen määrä vähenee, vertaa niitä alusilmoituksiin ja UKMTO:n vahvistamiin läpikulkuihin samalla menetelmällä kuin 24.–30.12. Tarkista erikseen satamien toimintatiedot, toteutuneet lastaukset ja vientimäärät. Muuttuiko lastaus myös salmen ulkopuolella Omaninlahdella? Silloin osa Hormuzin ohittavasta viennistäkin voisi häiriintyä.
+
 ## GBU-43 ja Hormuzin kauppamerenkulku · 2.1.2027
 
 [USCENTCOMin 1.1.2027 päivätyn videojulkaisun](https://www.dvidshub.net/video/1034786/us-forces-drop-gbu-43-massive-ordnance-air-blast-munition-iranian-island) mukaan Yhdysvallat pudotti GBU-43-pommin (MOAB) iranilaiselle saarelle Epic Fury -operaation jatkamisen ensimmäisen tunnin aikana. CENTCOMin mukaan isku kohdistui Iranin vallankumouskaartiin, joka käytti saarta alueen naapurimaiden ja Hormuzinsalmen kautta kulkevien kauppa-alusten uhkaamiseen.
