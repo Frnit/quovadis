@@ -11,7 +11,7 @@ Avokadosivun lähteet [1]–[17] ovat rekisterissä tunnuksilla QV-SRC-081–QV-
 - **[58]–[61]** QV-SRC-062–065, versio 1.9.1. Samalla lähteen [45] käyttöä rajattiin: se ei osoita toteutunutta Nato- tai F-35-integraatiota eikä käyttöönottoa.
 - **[62]–[67]** QV-SRC-066–071, versio 1.10. Lähteen [67] lentotehtävien määrää ei ole tarkistettu Gulf War Air Power Surveysta.
 - **[68]–[71]** QV-SRC-072–075, versio 1.11. Kaikki ovat sodan osapuolen, sen viranomaisen tai verkkoyhtiön omia tietoja.
-- **[72]** QV-SRC-076, versio 1.11.1. Artikkelin MDO- ja kulutuskappaleet ovat maksumuurin takana. Sisältö perustuu Eetun toimittamaan katkelmaan.
+- **[72]** QV-SRC-076, versio 1.11.1. Artikkelin MDO- ja kulutuskappaleet ovat maksumuurin takana. Sisältö perustuu Edin toimittamaan katkelmaan.
 - **[73]** QV-SRC-077, versio 1.11.1. Sanonnan Trotsky-yhteydelle ei ole löydetty näyttöä.
 
 ## QV 1.11.2 · 2.1.2027

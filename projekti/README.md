@@ -2,7 +2,7 @@
 
 **Tämä on QV:n ainoa ylläpidettävä nykytilasivu.** Lue se ennen työtä. Päivitetty 2.1.2027.
 
-Hakemistossa ovat projektin päätökset, termit, lähdehuomiot ja julkaisuhistoria. Ne siirrettiin tänne Google Drivesta 2.1.2027 (Eetun päätös), jotta kaikki tekoälypalvelut lukevat saman version eikä tekstiä tarvitse kopioida.
+Hakemistossa ovat projektin päätökset, termit, lähdehuomiot ja julkaisuhistoria. Ne siirrettiin tänne Google Drivesta 2.1.2027 (Edin päätös), jotta kaikki tekoälypalvelut lukevat saman version eikä tekstiä tarvitse kopioida.
 
 ## Nykyinen julkaisu
 
@@ -27,7 +27,7 @@ Tutkimuskysymykset ovat tiedostoissa [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md) ja [
 | --- | --- | --- |
 | README.md | Nykytila ja avoimet asiat | Joka julkaisussa ja kun avoin asia muuttuu |
 | [PUBLICATION_STATE.md](PUBLICATION_STATE.md) | Julkaisuhistoria ja julkaisun tarkistuslista | Joka julkaisussa |
-| [DECISIONS.md](DECISIONS.md) | Päätökset perusteluineen | Kun Eetu päättää asiasta |
+| [DECISIONS.md](DECISIONS.md) | Päätökset perusteluineen | Kun Ed päättää asiasta |
 | [TERMINOLOGY.md](TERMINOLOGY.md) | Termit ja niiden käyttöohjeet | Kun termi lisätään tai muuttuu |
 | [SOURCES.md](SOURCES.md) | Lähteiden käyttörajat ja avoimet lähdekysymykset | Kun lähteen käytöstä on huomautettavaa |
 | [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md), [RESEARCH_BRANCHES.md](RESEARCH_BRANCHES.md) | Tutkimuskysymykset ja jatkotutkimus | Kun kysymys avataan tai ratkeaa |
@@ -40,7 +40,7 @@ Lähteiden täydellinen luettelo on [`sources/source-register.html`](../sources/
 
 1. Se, joka muuttaa artikkelia, päivittää nämä tiedostot **samassa PR:ssä**. Erillisiä kopioitavia päivitystekstejä ei enää tehdä.
 2. Uusi kirjaus tulee tiedoston alkuun päivämäärällä. Vanhoja kirjauksia ei kirjoiteta uudelleen.
-3. PR:n yhdistäminen mainiin julkaisee muutoksen heti. Siihen tarvitaan Eetun lupa.
+3. PR:n yhdistäminen mainiin julkaisee muutoksen heti. Siihen tarvitaan Edin lupa.
 4. Drivessä olevat vanhat kopiot ovat arkistoa 2.1.2027 alkaen. Luonnokset, aineistot ja muokattavat kuvalähteet pysyvät Drivessä.
 
 **Repo on julkinen.** Älä kirjoita tänne palvelinpolkuja, IP-osoitteita, tunnuksia, henkilötietoja tai muuta aineistoa, joka ei kuulu julkisuuteen. Siirrossa tällaiset kohdat korvattiin hakasulkeilla, esimerkiksi `[palvelinkansio]`. Alkuperäiset muodot ovat Driven arkistossa.

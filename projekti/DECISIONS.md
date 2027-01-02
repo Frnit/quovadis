@@ -2,22 +2,23 @@
 
 ## Päätökset 2.1.2027: projektitiedostot ja QV 1.12
 
-- **2.1.2027 · Eetu: projektitiedostot siirretään GitHubiin.** Päätökset, projektin tila ja termit ylläpidetään hakemistossa `projekti/` ja päivitetään samassa PR:ssä kuin teksti. Tämä korvaa aiemman työnjaon, jossa ChatGPT päivitti tiedostot Drivessä ja Eetu välitti muutokset. Päätös koskee vain QV:tä, ei muita Biglet-projekteja.
-- **2.1.2027 · Eetu: QV 1.12 julkaistaan.** Avokadoesimerkki saa oman sivun. [PR #14](https://github.com/Frnit/quovadis/pull/14).
-- **2.1.2027 · Eetu: kaikki kartat tehdään QGIS:llä.** Peruste on sama kuin draw.io-kuvissa: hallusinaatiovirheiden minimointi.
+- **2.1.2027 · Ed: nimi julkisessa repossa.** Kirjoittajasta käytetään nimeä Ed. Tekijätiedoissa ja tekijänoikeusriveillä on koko nimi Ed Lahoe. Sama koskee PR-kuvauksia ja commit-viestejä.
+- **2.1.2027 · Ed: projektitiedostot siirretään GitHubiin.** Päätökset, projektin tila ja termit ylläpidetään hakemistossa `projekti/` ja päivitetään samassa PR:ssä kuin teksti. Tämä korvaa aiemman työnjaon, jossa ChatGPT päivitti tiedostot Drivessä ja Ed välitti muutokset. Päätös koskee vain QV:tä, ei muita Biglet-projekteja.
+- **2.1.2027 · Ed: QV 1.12 julkaistaan.** Avokadoesimerkki saa oman sivun. [PR #14](https://github.com/Frnit/quovadis/pull/14).
+- **2.1.2027 · Ed: kaikki kartat tehdään QGIS:llä.** Peruste on sama kuin draw.io-kuvissa: hallusinaatiovirheiden minimointi.
 
 ### Täydennys: versioiden 1.9.1–1.11.1 päätökset
 
-- **18.12.2026 · Eetu:** versio 1.9.1 julkaistaan. Riippuvuusjohtopäätös on ehdollinen: omistus, käyttöoikeus ja priorisointivalta ovat eri asioita. Ulkomaisten ratkaisujen korvattavuutta ei ole osoitettu.
-- **1.1.2027 · Eetu:** neljä lainausta taustoitetaan (1.10.1), ja kulutusmukaelma lisätään artikkeliin (1.11.1). Sanonta on suomenkielinen mukaelma, ei sitaatti.
+- **18.12.2026 · Ed:** versio 1.9.1 julkaistaan. Riippuvuusjohtopäätös on ehdollinen: omistus, käyttöoikeus ja priorisointivalta ovat eri asioita. Ulkomaisten ratkaisujen korvattavuutta ei ole osoitettu.
+- **1.1.2027 · Ed:** neljä lainausta taustoitetaan (1.10.1), ja kulutusmukaelma lisätään artikkeliin (1.11.1). Sanonta on suomenkielinen mukaelma, ei sitaatti.
 
 ## Julkaisupäätökset 1.–2.1.2027
 
-- **2.1.2027 · Eetu** – Yhdistetään [PR #13](https://github.com/Frnit/quovadis/pull/13) ja tarkistetaan julkinen sivusto. Toteutettu commitissa [1ac116f](https://github.com/Frnit/quovadis/commit/1ac116fb8ecab187dcc0cb38dca6b44edf315f0b) ja varmennettu GitHub Pagesista. Versio säilyi numerossa 1.11.2. Tagi [1.11.2](https://github.com/Frnit/quovadis/tree/1.11.2) jäi alkuperäiseen committiin [1b097a3](https://github.com/Frnit/quovadis/commit/1b097a3937f3d3cee58d17297ed47d0cedbced5b).
+- **2.1.2027 · Ed** – Yhdistetään [PR #13](https://github.com/Frnit/quovadis/pull/13) ja tarkistetaan julkinen sivusto. Toteutettu commitissa [1ac116f](https://github.com/Frnit/quovadis/commit/1ac116fb8ecab187dcc0cb38dca6b44edf315f0b) ja varmennettu GitHub Pagesista. Versio säilyi numerossa 1.11.2. Tagi [1.11.2](https://github.com/Frnit/quovadis/tree/1.11.2) jäi alkuperäiseen committiin [1b097a3](https://github.com/Frnit/quovadis/commit/1b097a3937f3d3cee58d17297ed47d0cedbced5b).
 - **Väitemerkintöjen tarkistus** – PR:n #11 merkintätapa säilyy. Kun tekstissä on väitemerkkejä, ensimmäisen on vastattava elementin luokkaa ja oltava tekstin alussa. Myöhempi merkki aloittaa uuden virkkeen. Taulukon otsikkotekstissä (`caption`) voidaan merkitä eri osat erikseen. Lukuapu valvoo rakennetta, kirjoittaja ratkaisee väitteiden lajin ja rajat.
-- **2.1.2027 · Eetu** – [PR #10](https://github.com/Frnit/quovadis/pull/10) suljettiin 2.1.2027 yhdistämättä, koska [PR #11](https://github.com/Frnit/quovadis/pull/11) oli jo yhtenäistänyt väitemerkinnät. [Git-tagi 1.11.2](https://github.com/Frnit/quovadis/tree/1.11.2) luotiin [commitille 1b097a3](https://github.com/Frnit/quovadis/commit/1b097a3937f3d3cee58d17297ed47d0cedbced5b). Tagin kohde ja PR:n sulkeminen tarkistettiin GitHubista.
-- **2.1.2027 · Eetu** – Julkaistaan [PR #12](https://github.com/Frnit/quovadis/pull/12) versiona **1.11.2**. Muutos koskee Suomen satelliittitietoja, vertailutaulukkoa, johtopäätöstä ja seurantalokia. Päätös toteutui [päähaaran commitissa 1b097a3](https://github.com/Frnit/quovadis/commit/1b097a3937f3d3cee58d17297ed47d0cedbced5b).
-- **1.1.2027 · Eetu** – Julkaistaan PR:t #8, #9 ja #11 ilman versionumeron nostoa. [PR #8](https://github.com/Frnit/quovadis/pull/8) korjasi syventävän stressitestin väitemerkintöjä, [PR #9](https://github.com/Frnit/quovadis/pull/9) yhtenäisti SAR-termin ja [PR #11](https://github.com/Frnit/quovadis/pull/11) siirsi kehystetyt H/A/P/Y/J-merkinnät väitteiden alkuun.
+- **2.1.2027 · Ed** – [PR #10](https://github.com/Frnit/quovadis/pull/10) suljettiin 2.1.2027 yhdistämättä, koska [PR #11](https://github.com/Frnit/quovadis/pull/11) oli jo yhtenäistänyt väitemerkinnät. [Git-tagi 1.11.2](https://github.com/Frnit/quovadis/tree/1.11.2) luotiin [commitille 1b097a3](https://github.com/Frnit/quovadis/commit/1b097a3937f3d3cee58d17297ed47d0cedbced5b). Tagin kohde ja PR:n sulkeminen tarkistettiin GitHubista.
+- **2.1.2027 · Ed** – Julkaistaan [PR #12](https://github.com/Frnit/quovadis/pull/12) versiona **1.11.2**. Muutos koskee Suomen satelliittitietoja, vertailutaulukkoa, johtopäätöstä ja seurantalokia. Päätös toteutui [päähaaran commitissa 1b097a3](https://github.com/Frnit/quovadis/commit/1b097a3937f3d3cee58d17297ed47d0cedbced5b).
+- **1.1.2027 · Ed** – Julkaistaan PR:t #8, #9 ja #11 ilman versionumeron nostoa. [PR #8](https://github.com/Frnit/quovadis/pull/8) korjasi syventävän stressitestin väitemerkintöjä, [PR #9](https://github.com/Frnit/quovadis/pull/9) yhtenäisti SAR-termin ja [PR #11](https://github.com/Frnit/quovadis/pull/11) siirsi kehystetyt H/A/P/Y/J-merkinnät väitteiden alkuun.
 - **Merkinnän paikka** – Kirjoita H, A, P, Y tai J väitteen alkuun. Merkintä ulottuu seuraavaan merkintään tai kappaleen loppuun. Jos merkitsemätön teksti jatkuu väitteen jälkeen, erota se omaksi kappaleekseen.
 
 ## Aiemmat kirjaukset
@@ -410,7 +411,7 @@ Reopen only if:
 Explicit later author decision.
 
 Evidence/source:
-Eetu 2026-11-30; current user instruction, sections 5–7; QV 1.6-rc2.
+Ed 2026-11-30; current user instruction, sections 5–7; QV 1.6-rc2.
 
 
 ## Decision: Primary publication address: GitHub Pages
@@ -431,7 +432,7 @@ Reopen only if:
 Explicit later author decision.
 
 Evidence/source:
-Eetu 2026-11-30; current user instruction, section 5.
+Ed 2026-11-30; current user instruction, section 5.
 
 
 ## Decision: Release 1.6 scope
@@ -452,7 +453,7 @@ Reopen only if:
 Explicit later author decision.
 
 Evidence/source:
-Eetu 2026-11-30; G review 2026-11-30 as reported in the user instruction; QV 1.6-rc2 status and parts A/B; current instruction sections 6–7.
+Ed 2026-11-30; G review 2026-11-30 as reported in the user instruction; QV 1.6-rc2 status and parts A/B; current instruction sections 6–7.
 
 
 ## Decision: Window as a domain-independent analytical construct
@@ -473,7 +474,7 @@ Reopen only if:
 Explicit later author decision.
 
 Evidence/source:
-Synthesis 2, sections 4.8 and 5.1; Eetu 2026-11-30.
+Synthesis 2, sections 4.8 and 5.1; Ed 2026-11-30.
 
 
 ## Decision: Ukraine as case material (methods note)
@@ -527,7 +528,7 @@ Decision:
 FIG-07 “Kantama vai tarkoitus” (draw.io, formerly FIG-MS-01) is to be published in synthesis 2 section 4.8. FIG-MS-02 (intended/expected/realised war) stays as research-branch material, not in 1.6.
 
 Reason:
-Eetu 2026-11-30.
+Ed 2026-11-30.
 
 Implications:
 FIG-07 publication PNG must be exported from the draw.io source and visually checked before final publication approval. The existing preview is not a draw.io publication export. Preserve prior source versions as history.
@@ -536,7 +537,7 @@ Reopen only if:
 Explicit later author decision.
 
 Evidence/source:
-Eetu 2026-11-30; current user instruction, section 7; kuvat_drawio inventory checked 2026-12-01.
+Ed 2026-11-30; current user instruction, section 7; kuvat_drawio inventory checked 2026-12-01.
 
 ---
 
