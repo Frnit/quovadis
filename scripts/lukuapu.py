@@ -2,7 +2,8 @@
 import argparse
 import re
 import sys
-from html import escape
+from dataclasses import dataclass
+from html import escape, unescape
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -109,7 +110,9 @@ MARK_BLOCKS = {"p", "li", "figcaption", "td", "caption"}
 MARK_TOKEN = re.compile(r"\(([HAPYJ])\) ?")
 # Vanhat muodot, kuten (Y, avoin), (H; tulkinta A) ja P:. Ohita historiikin
 # kirjainluettelo (H, A, P, Y, J).
-OLD_TOKEN = re.compile(r"\([HAPYJ][,;] [a-zåäö]|^[HAPYJ]:")
+OLD_TOKEN = re.compile(r"\([HAPYJ][,;] [a-zåäö]|\[[HAPYJ]\]|^\s*[HAPYJ]:")
+# Virkkeen jälkeen voi olla lainausmerkki ja useita numeroituja lähdeviitteitä.
+SENTENCE_END = re.compile(r'[.!?][”»")]*\s*(?:\[\d+\]\s*)*$')
 # Näiden edellä merkintä on väitteen lopussa.
 AFTER_CLAIM = re.compile(r'\s*(?:[.,:;)]|</|<a class="citation"|<button class="cite-open")')
 
@@ -118,6 +121,32 @@ def mark_button(key):
     label = MARKS[key][1]
     return (f'<button class="e-mark" type="button" popovertarget="apu-merkki-{key}" '
             f'aria-label="{key} – {label}">{key}</button>')
+
+
+@dataclass
+class MarkBlock:
+    tag: str
+    start: int
+    key: str
+    marked: bool = False
+    text: str = ""  # Näkyvä teksti alusta tai edellisestä merkistä viitteineen.
+
+    def begin_claim(self, key, line):
+        if self.tag != "caption":
+            if not self.marked:
+                if self.text.strip():
+                    raise ValueError(f"Siirrä ensimmäinen merkintä tekstin alkuun rivillä {line}.")
+                if not self.key:
+                    raise ValueError(f"Lisää merkintää ({key}) vastaava luokka rivillä {line}.")
+                if key != self.key:
+                    raise ValueError(f"Ensimmäinen merkintä ({key}) ei vastaa luokkaa "
+                                     f"{MARKS[self.key][0]} rivillä {line}.")
+            elif not SENTENCE_END.search(self.text):
+                raise ValueError(f"Aloita uusi virke merkinnästä ({key}) rivillä {line}.")
+        if self.marked and not self.text.strip():
+            raise ValueError(f"Kahden merkinnän välistä puuttuu väite rivillä {line}.")
+        self.marked = True
+        self.text = ""
 
 
 class Marks(HTMLParser):
@@ -136,44 +165,67 @@ class Marks(HTMLParser):
         return self.starts[line - 1] + column
 
     def handle_starttag(self, tag, attrs):
-        if tag in {"button", "a", "q", "code", "blockquote"}:
+        info = dict(attrs)
+        if (tag in {"button", "a", "q", "code", "blockquote"} or
+                (info.get("id") or "").startswith("lainaus-") or
+                (self.skip and self.skip[-1] == tag)):
             self.skip.append(tag)
-        classes = dict(attrs).get("class", "").split()
+        classes = (info.get("class") or "").split()
+        if "data-mark" in info or "e-inline" in classes:
+            raise ValueError(f"Käytä merkintää (H), (A), (P), (Y) tai (J) rivillä {self.getpos()[0]}.")
         keys = [k for k, (name, _, _) in MARKS.items() if name in classes]
         if len(keys) > 1 or (keys and tag == "div"):
             raise ValueError(f"Anna luokka kullekin kappaleelle erikseen rivillä {self.getpos()[0]}.")
         if tag in MARK_BLOCKS:
             start = self.source_offset() + len(self.get_starttag_text())
-            self.blocks.append((tag, start, keys[0] if keys else None, set()))
+            self.blocks.append(MarkBlock(tag, start, keys[0] if keys else ""))
+
+    def handle_entityref(self, name):
+        if self.blocks:
+            self.blocks[-1].text += unescape(f"&{name};")
+
+    def handle_charref(self, name):
+        self.handle_entityref("#" + name)
 
     def handle_data(self, data):
-        if self.skip or not self.blocks:
+        if not self.blocks:
+            return
+        block = self.blocks[-1]
+        # Linkin, sitaatin tai termipainikkeen teksti vaikuttaa virkkeen rajaan,
+        # vaikka sen sisältä ei poimita merkintöjä.
+        if self.skip:
+            block.text += data
             return
         line = self.getpos()[0]
         if OLD_TOKEN.search(data):
             raise ValueError(f"Kirjoita merkintä väitteen alkuun muodossa (H) rivillä {line}.")
+        offset = self.source_offset()
+        previous = 0
         for match in MARK_TOKEN.finditer(data):
             key = match[1]
-            self.blocks[-1][3].add(key)
-            pos = self.source_offset() + match.start()
-            stop = self.source_offset() + match.end()
+            block.text += data[previous:match.start()]
+            previous = match.end()
+            pos, stop = offset + match.start(), offset + match.end()
+            mark_line = line + data.count("\n", 0, match.start())
             if AFTER_CLAIM.match(self.source, stop):
-                raise ValueError(f"Siirrä merkintä ({key}) väitteen alkuun rivillä {line}.")
+                raise ValueError(f"Siirrä merkintä ({key}) väitteen alkuun rivillä {mark_line}.")
+            block.begin_claim(key, mark_line)
             # Pidä merkki samalla rivillä väitteen ensimmäisen sanan kanssa.
             self.edits.append((pos, stop, f'<span class="e-claim">{mark_button(key)}&nbsp;</span>'))
+        block.text += data[previous:]
 
     def handle_endtag(self, tag):
         if self.skip and self.skip[-1] == tag:
             self.skip.pop()
         if tag not in MARK_BLOCKS:
             return
-        if not self.blocks or self.blocks[-1][0] != tag:
+        if not self.blocks or self.blocks[-1].tag != tag:
             raise ValueError(f"Tarkista elementin {tag} rakenne rivillä {self.getpos()[0]}.")
-        _, start, key, found = self.blocks.pop()
-        if found and tag != "caption" and key not in found:
-            raise ValueError(f"Tarkista kappaleen luokka ja merkinnät {sorted(found)} rivillä {self.getpos()[0]}.")
-        if key and not found:
-            self.edits.append((start, start, mark_button(key)))
+        block = self.blocks.pop()
+        if block.marked and not block.text.strip():
+            raise ValueError(f"Merkinnän jälkeen puuttuu väite rivillä {self.getpos()[0]}.")
+        if block.key and not block.marked:
+            self.edits.append((block.start, block.start, mark_button(block.key)))
 
 
 def mark_prose(page, boxes):
