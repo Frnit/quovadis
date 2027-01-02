@@ -2,6 +2,14 @@
 
 > **Täydellinen ja ajantasainen luettelo on [lähderekisterissä](https://frnit.github.io/quovadis/sources/source-register.html).** Tähän tiedostoon kirjataan vain lähteiden käyttörajat, tarkistushistoria ja avoimet kysymykset.
 
+## GBU-43 ja Hormuzin kauppamerenkulku · 2.1.2027
+
+[USCENTCOMin 1.1.2027 päivätyn videojulkaisun](https://www.dvidshub.net/video/1034786/us-forces-drop-gbu-43-massive-ordnance-air-blast-munition-iranian-island) mukaan Yhdysvallat pudotti GBU-43-pommin (MOAB) iranilaiselle saarelle Epic Fury -operaation jatkamisen ensimmäisen tunnin aikana. CENTCOMin mukaan isku kohdistui Iranin vallankumouskaartiin, joka käytti saarta alueen naapurimaiden ja Hormuzinsalmen kautta kulkevien kauppa-alusten uhkaamiseen.
+
+**Yhteisoperaation näyttö.** [CENTCOMin toinen julkaisu 1.1.2027](https://www.dvidshub.net/video/1034785/destroyers-launch-tomahawk-land-attack-missiles-during-operation-epic-fury) kertoo Yhdysvaltain laivaston hävittäjäalusten laukaisseen Tomahawk-risteilyohjuksia operaation jatkuessa. Sama osapuoli kuvaa ilmasta ja mereltä toteutettua tulenkäyttöä avausvaiheessa. Julkaisuista ei selviä, tukivatko laukaisut juuri saarelle tehtyä iskua.
+
+**Vaikutus jää avoimeksi.** Asetieto perustuu CENTCOMin ilmoitukseen. Julkaisu ei nimeä saarta eikä kerro vahingoista. Viittaus Hormuziin kuvaa uhattua liikennettä. Heikkenikö kyky häiritä merenkulkua, ja näkyikö mahdollinen muutos liikenteessä? Tarkista erikseen riippumaton vaurioarvio, aluksiin kohdistuneet vaaratilanteet ja vertailukelpoiset läpikulkutiedot. Liikennemäärän muutos yksin ei osoita yksittäisen iskun vaikutusta.
+
 ## Hormuzin ohittavat öljykuljetukset · 2.1.2027
 
 [EIA, 30.12.2026](https://www.eia.gov/todayinenergy/detail.php?id=68684) raportoi Vortexan aineistosta, että raakaöljyn toimitukset Yanbun, Fujairahin ja Ceyhanin satamista kasvoivat vuoden 2025 keskimääräisestä 2,4 miljoonasta barrelista päivässä maalis–marraskuun 2026 keskiarvoon 5,5 miljoonaa barrelia päivässä. Kyseessä on yksi aineistoketju. Luvut ovat arvioita toteutuneista kuljetuksista. Vapaata kapasiteettia niistä ei voi laskea.
