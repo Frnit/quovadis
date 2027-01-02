@@ -2,6 +2,20 @@
 
 > **Täydellinen ja ajantasainen luettelo on [lähderekisterissä](https://frnit.github.io/quovadis/sources/source-register.html).** Tähän tiedostoon kirjataan vain lähteiden käyttörajat, tarkistushistoria ja avoimet kysymykset.
 
+## 2.1.2027 · Hormuzin liikenne ennen uusia ilmaiskuja
+
+Yhdysvallat ja Israel käynnistivät uudet iskut Iraniin 2.1. vastaisena yönä Suomen aikaa. Meriyhteyksien jatkuvuutta arvioitaessa lähtötasoksi tarvitaan juuri iskuja edeltäneen jakson liikenne. Salmen liikenne oli häiriintynyt jo ennen iskuja.
+
+- **Vertailujakso 24.–30.12.2026.** UKMTO vahvisti AIS-tietojen ja alusilmoitusten perusteella vähintään 217 läpikulkua, joista 125 suuntautui Persianlahdelta ulos ja 92 sisään. Yhdysvaltain NCAGS ilmoitti avustaneensa 262:ta läpikulkua. UKMTO pystyi vahvistamaan näistä noin 80 prosenttia. Luvut ovat osin päällekkäisiä, joten niitä ei voi laskea yhteen. Kumpikaan luku ei kerro kuljetetun lastin määrää.
+- **Tapahtumapäivä 31.12.2026.** UKMTO:n 1.1. julkaisemassa varoituksessa 002-27 kerrotaan viiveellä ilmoitetusta osumasta säiliöalukseen Hormuzinsalmessa. Ammus jäi tunnistamatta. Varoitus jättää tekijän, vahingot ja miehistön tilanteen avoimiksi. Tapaus edeltää tammikuun uusia ilmaiskuja.
+- **Avoin kysymys.** Muuttuiko vahvistettujen läpikulkujen määrä tai suuntajakauma 2.1. jälkeen? Vertaa yhtä pitkiä jaksoja samalla laskentatavalla. UKMTO muutti aiemmin tapaansa käsitellä Yhdysvaltain ilmoittamia läpikulkuja, mikä rajoittaa historiallista vertailua.
+
+Lähteet
+
+- [UKMTO, Weekly VRA Overview, 1.1.2027, s. 2](https://www.ukmto.org/-/media/ukmto/products/20270101-ukmto_vra_overview_u.pdf?rev=829d657a38a448889eaf367be64ca2e0#page=2)
+- [UKMTO, varoitus 002-27, 1.1.2027](https://www.ukmto.org/-/media/ukmto/products/20270101-ukmto_warning_002_27.pdf?rev=853fc5c3237d4e61b653c8a1ff3d8b6b#page=1)
+- [Reuters, uutinen iskujen alkamisesta, 2.1.2027, Internazionale](https://www.internazionale.it/ultime-notizie-reuters/2027/01/02/iran-renews-threats-to-hit-global-economy-if-us-strikes-again)
+
 ## QV 1.12 · 2.1.2027
 
 Avokadosivun lähteet [1]–[17] ovat rekisterissä tunnuksilla QV-SRC-081–QV-SRC-097. Avoinna ovat lain 408/2007 ajantasainen sanamuoto (sivun lähteet [11] ja [12]) ja Maerskin hinnaston voimassaolo ([17]).
