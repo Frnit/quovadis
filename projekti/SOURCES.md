@@ -2,6 +2,14 @@
 
 > **Täydellinen ja ajantasainen luettelo on [lähderekisterissä](https://frnit.github.io/quovadis/sources/source-register.html).** Tähän tiedostoon kirjataan vain lähteiden käyttörajat, tarkistushistoria ja avoimet kysymykset.
 
+## Hormuzin läpikulkujen opastus ja kuljetusten peruutukset · 2.1.2027
+
+[Wall Street Journal 2.1. klo 10.57 Suomen aikaa](https://www.wsj.com/livecoverage/us-iran-war-latest-news/card/u-s-navy-suspends-guidance-for-tankers-crossing-hormuz-XKtFk8H7x6XE9nAPQaqQ) kertoo yhdysvaltalaisviranomaisiin ja eurooppalaisiin säiliöalusvarustamoihin vedoten, että Yhdysvallat keskeytti toistaiseksi alusten opastamisen Hormuzinsalmen läpi. Keskeytyksen tarkka alkuaika ja laajuus jäävät avoimiksi. CENTCOM ei ollut vastannut lehden kommenttipyyntöön. Uutinen koskee opastusta. Siitä ei selviä, mitä muita palveluja keskeytys koskee.
+
+[The Economic Times 2.1., päivitetty klo 11.02 Suomen aikaa](https://economictimes.indiatimes.com/news/international/world-news/us-suspends-hormuz-transit-support-as-iran-conflict-reignites/articleshow/137243054.cms) välittää Bloombergin tiedon, jonka mukaan useat varustamot kertoivat peruuttaneensa päivän kuljetuksia. Raportti mainitsee myös mahdolliset lastauskatkot salmen ulkopuolella. Alkuperäisten haastateltavien päällekkäisyys WSJ:n lähteiden kanssa on avoin. Satamavahvistus puuttuu, eikä jutun sisältö osoita otsikossa väitettyä öljyputken sulkemista.
+
+**Merkitys huoltovarmuudelle.** Peruutuksista uutisoitiin jo ennen vallankumouskaartin ilmoittamaa klo 15.30 määräaikaa. Syytä tai peruuntunutta lastimäärää ei voi päätellä ajoituksesta. Opastettujen läpikulkujen määrä voi pienentyä palvelun keskeytyessä, vaikka osa aluksista jatkaisi matkaa itsenäisesti. Tarkista opastuksen jatkuminen, UKMTO:n vahvistamat kokonaisläpikulut sekä satamien toteutuneet lastaukset erikseen. Siirtyivätkö kuljetukset myöhemmäksi vai jäikö öljyä toimittamatta?
+
 ## Hormuzin liikenne ja öljylaitureihin kohdistuva uhka · 2.1.2027
 
 [UKMTO:n tiedote 003-27, 2.1.2027](https://www.ukmto.org/-/media/ukmto/products/20270102-ukmto_advisory_1-003_27.pdf?rev=71b4e0d574a64f0b9e7d06acbb3c5759#page=1) kertoo merkittävästä sotilaallisesta toiminnasta Hormuzinsalmessa. UKMTO varoittaa mahdollisista häiriöistä alusten automaattisessa tunnistusjärjestelmässä (AIS), navigoinnissa ja viestiyhteyksissä. Tiedote ei yksilöi toteutunutta häiriötä tai uutta alusvahinkoa. Tarkka julkaisuaika ei käy siitä ilmi.
